@@ -1,0 +1,33 @@
+{
+  "dataset_path": "C:\\Users\\Admin\\SentinelIQ\\backend\\sensors\\ml\\synthetic_data.csv",
+  "model_features": [
+    "machine_id_encoded",
+    "temperature",
+    "pressure",
+    "vibration",
+    "flow_rate",
+    "humidity",
+    "temp_pressure_ratio",
+    "vibration_flow_ratio",
+    "stress_index"
+  ],
+  "class_distribution": {
+    "0": 9025,
+    "1": 975
+  },
+  "rf_metrics": {
+    "accuracy": 0.8905,
+    "f1": 0.456575682382134,
+    "roc_auc": 0.854833439874991
+  },
+  "xgb_metrics": {
+    "accuracy": 0.915,
+    "f1": 0.38405797101449274,
+    "roc_auc": 0.8492165636763975
+  },
+  "ensemble_metrics": {
+    "accuracy": 0.908,
+    "f1": 0.42138364779874216,
+    "roc_auc": 0.8580410540521345
+  }
+}
