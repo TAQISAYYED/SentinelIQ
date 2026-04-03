@@ -1,0 +1,68 @@
+# =========================
+# Python / Django
+# =========================
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+*.log
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# Environment variables
+.env
+
+# Django static & media
+staticfiles/
+media/
+
+# Migrations (optional - keep if needed)
+# */migrations/
+# !*/migrations/__init__.py
+
+# =========================
+# Node / React
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build files
+build/
+dist/
+
+# Vite / React cache
+.vite/
+.cache/
+
+# =========================
+# OS / Editor
+# =========================
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# JetBrains
+.idea/
+
+# =========================
+# ML / Data Files
+# =========================
+
+*.h5
+
+# (Optional: if dataset is small and needed, remove *.csv)
+
+# =========================
+# Misc
+# =========================
+coverage/
+*.coverage
+htmlcov/
