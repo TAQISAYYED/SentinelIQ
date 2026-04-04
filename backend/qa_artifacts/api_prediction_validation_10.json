@@ -1,0 +1,1180 @@
+{
+  "generated_at": "2026-04-03T09:05:02.591401Z",
+  "endpoint": "/api/predict/",
+  "total_cases": 10,
+  "success_count": 10,
+  "status_distribution": {
+    "healthy": 3,
+    "warning": 1,
+    "critical": 6
+  },
+  "records": [
+    {
+      "case_id": 1,
+      "request": {
+        "machine_id": "PUMP_1",
+        "temperature": 74.2,
+        "pressure": 196.5,
+        "vibration": 0.21,
+        "flow_rate": 131.0,
+        "humidity": 39.0
+      },
+      "http_status": 200,
+      "response": {
+        "reading_id": "0e2df17b-637d-485e-825f-55b6847fe7a2",
+        "prediction": {
+          "id": "c287267f-2cde-4a9a-9b6a-65c282528003",
+          "reading": {
+            "id": "0e2df17b-637d-485e-825f-55b6847fe7a2",
+            "timestamp": "2026-04-03T09:05:02.313925Z",
+            "machine_id": "PUMP_1",
+            "temperature": 74.2,
+            "pressure": 196.5,
+            "vibration": 0.21,
+            "flow_rate": 131.0,
+            "humidity": 39.0,
+            "user": 11
+          },
+          "rf_probability": 0.007222367882539466,
+          "xgb_probability": 0.003254031529650092,
+          "ensemble_probability": 0.01,
+          "predicted_failure": false,
+          "status": "healthy",
+          "feature_importance": {
+            "machine_id_encoded": 0.06464267522096634,
+            "temperature": 0.10295581817626953,
+            "pressure": 0.12764115631580353,
+            "vibration": 0.06833437830209732,
+            "flow_rate": 0.10238426923751831,
+            "humidity": 0.07791533321142197,
+            "temp_pressure_ratio": 0.07221047580242157,
+            "vibration_flow_ratio": 0.21263864636421204,
+            "stress_index": 0.1712772399187088
+          },
+          "created_at": "2026-04-03T09:05:02.328614Z"
+        },
+        "report": null,
+        "alert": null,
+        "sensor_statuses": {
+          "temperature": "normal",
+          "pressure": "normal",
+          "vibration": "normal",
+          "flow_rate": "normal",
+          "humidity": "normal"
+        },
+        "engineered_features": {
+          "temp_pressure_ratio": 0.3776081405719688,
+          "vibration_flow_ratio": 0.0016030534228774547,
+          "stress_index": 15.582
+        },
+        "risk_layer": {
+          "base_probability": 0.005238199706094779,
+          "risk_adjustment": 0.0,
+          "calibrated_probability": 0.01,
+          "adjustments_by_sensor": {}
+        },
+        "machine_encoding_note": null
+      },
+      "parsed": {
+        "reading_id": "0e2df17b-637d-485e-825f-55b6847fe7a2",
+        "prediction_id": "c287267f-2cde-4a9a-9b6a-65c282528003",
+        "predicted_status": "healthy",
+        "predicted_failure": false,
+        "ensemble_probability": 0.01,
+        "report_id": null,
+        "alert_id": null
+      }
+    },
+    {
+      "case_id": 2,
+      "request": {
+        "machine_id": "PUMP_2",
+        "temperature": 79.8,
+        "pressure": 205.1,
+        "vibration": 0.29,
+        "flow_rate": 126.3,
+        "humidity": 43.4
+      },
+      "http_status": 200,
+      "response": {
+        "reading_id": "5b236480-9864-426e-9378-3f1cb7afe0c9",
+        "prediction": {
+          "id": "eb8dd6e9-57c7-49aa-b3d1-6aada8a92d11",
+          "reading": {
+            "id": "5b236480-9864-426e-9378-3f1cb7afe0c9",
+            "timestamp": "2026-04-03T09:05:02.355822Z",
+            "machine_id": "PUMP_2",
+            "temperature": 79.8,
+            "pressure": 205.1,
+            "vibration": 0.29,
+            "flow_rate": 126.3,
+            "humidity": 43.4,
+            "user": 11
+          },
+          "rf_probability": 0.03131457341730964,
+          "xgb_probability": 0.008792396634817123,
+          "ensemble_probability": 0.02005348502606338,
+          "predicted_failure": false,
+          "status": "healthy",
+          "feature_importance": {
+            "machine_id_encoded": 0.06464267522096634,
+            "temperature": 0.10295581817626953,
+            "pressure": 0.12764115631580353,
+            "vibration": 0.06833437830209732,
+            "flow_rate": 0.10238426923751831,
+            "humidity": 0.07791533321142197,
+            "temp_pressure_ratio": 0.07221047580242157,
+            "vibration_flow_ratio": 0.21263864636421204,
+            "stress_index": 0.1712772399187088
+          },
+          "created_at": "2026-04-03T09:05:02.370977Z"
+        },
+        "report": null,
+        "alert": null,
+        "sensor_statuses": {
+          "temperature": "normal",
+          "pressure": "normal",
+          "vibration": "normal",
+          "flow_rate": "normal",
+          "humidity": "normal"
+        },
+        "engineered_features": {
+          "temp_pressure_ratio": 0.38907849639649683,
+          "vibration_flow_ratio": 0.0022961203301969887,
+          "stress_index": 23.141999999999996
+        },
+        "risk_layer": {
+          "base_probability": 0.02005348502606338,
+          "risk_adjustment": 0.0,
+          "calibrated_probability": 0.02005348502606338,
+          "adjustments_by_sensor": {}
+        },
+        "machine_encoding_note": null
+      },
+      "parsed": {
+        "reading_id": "5b236480-9864-426e-9378-3f1cb7afe0c9",
+        "prediction_id": "eb8dd6e9-57c7-49aa-b3d1-6aada8a92d11",
+        "predicted_status": "healthy",
+        "predicted_failure": false,
+        "ensemble_probability": 0.02005348502606338,
+        "report_id": null,
+        "alert_id": null
+      }
+    },
+    {
+      "case_id": 3,
+      "request": {
+        "machine_id": "COMP_1",
+        "temperature": 84.7,
+        "pressure": 214.2,
+        "vibration": 0.41,
+        "flow_rate": 120.8,
+        "humidity": 47.8
+      },
+      "http_status": 200,
+      "response": {
+        "reading_id": "d0a30010-583c-48cb-8c3a-0dda9e721289",
+        "prediction": {
+          "id": "57fcb64c-0be7-4ffb-8f5b-e925ae82f569",
+          "reading": {
+            "id": "d0a30010-583c-48cb-8c3a-0dda9e721289",
+            "timestamp": "2026-04-03T09:05:02.376818Z",
+            "machine_id": "COMP_1",
+            "temperature": 84.7,
+            "pressure": 214.2,
+            "vibration": 0.41,
+            "flow_rate": 120.8,
+            "humidity": 47.8,
+            "user": 11
+          },
+          "rf_probability": 0.5045758381658492,
+          "xgb_probability": 0.10616680979728699,
+          "ensemble_probability": 0.3053713239815681,
+          "predicted_failure": false,
+          "status": "healthy",
+          "feature_importance": {
+            "machine_id_encoded": 0.06464267522096634,
+            "temperature": 0.10295581817626953,
+            "pressure": 0.12764115631580353,
+            "vibration": 0.06833437830209732,
+            "flow_rate": 0.10238426923751831,
+            "humidity": 0.07791533321142197,
+            "temp_pressure_ratio": 0.07221047580242157,
+            "vibration_flow_ratio": 0.21263864636421204,
+            "stress_index": 0.1712772399187088
+          },
+          "created_at": "2026-04-03T09:05:02.393158Z"
+        },
+        "report": null,
+        "alert": null,
+        "sensor_statuses": {
+          "temperature": "normal",
+          "pressure": "normal",
+          "vibration": "normal",
+          "flow_rate": "normal",
+          "humidity": "normal"
+        },
+        "engineered_features": {
+          "temp_pressure_ratio": 0.3954248347552529,
+          "vibration_flow_ratio": 0.0033940397070029824,
+          "stress_index": 34.727
+        },
+        "risk_layer": {
+          "base_probability": 0.3053713239815681,
+          "risk_adjustment": 0.0,
+          "calibrated_probability": 0.3053713239815681,
+          "adjustments_by_sensor": {}
+        },
+        "machine_encoding_note": null
+      },
+      "parsed": {
+        "reading_id": "d0a30010-583c-48cb-8c3a-0dda9e721289",
+        "prediction_id": "57fcb64c-0be7-4ffb-8f5b-e925ae82f569",
+        "predicted_status": "healthy",
+        "predicted_failure": false,
+        "ensemble_probability": 0.3053713239815681,
+        "report_id": null,
+        "alert_id": null
+      }
+    },
+    {
+      "case_id": 4,
+      "request": {
+        "machine_id": "COMP_2",
+        "temperature": 89.6,
+        "pressure": 223.7,
+        "vibration": 0.49,
+        "flow_rate": 117.2,
+        "humidity": 49.9
+      },
+      "http_status": 200,
+      "response": {
+        "reading_id": "a80e7a5d-2bdf-4ca0-acfb-ecbbb955e4e8",
+        "prediction": {
+          "id": "d03c3088-837d-449e-aba0-32878264217f",
+          "reading": {
+            "id": "a80e7a5d-2bdf-4ca0-acfb-ecbbb955e4e8",
+            "timestamp": "2026-04-03T09:05:02.399725Z",
+            "machine_id": "COMP_2",
+            "temperature": 89.6,
+            "pressure": 223.7,
+            "vibration": 0.49,
+            "flow_rate": 117.2,
+            "humidity": 49.9,
+            "user": 11
+          },
+          "rf_probability": 0.8119049727322843,
+          "xgb_probability": 0.6528968214988708,
+          "ensemble_probability": 0.7324008971155775,
+          "predicted_failure": true,
+          "status": "warning",
+          "feature_importance": {
+            "machine_id_encoded": 0.06464267522096634,
+            "temperature": 0.10295581817626953,
+            "pressure": 0.12764115631580353,
+            "vibration": 0.06833437830209732,
+            "flow_rate": 0.10238426923751831,
+            "humidity": 0.07791533321142197,
+            "temp_pressure_ratio": 0.07221047580242157,
+            "vibration_flow_ratio": 0.21263864636421204,
+            "stress_index": 0.1712772399187088
+          },
+          "created_at": "2026-04-03T09:05:02.414453Z"
+        },
+        "report": {
+          "id": "976b5960-a30f-48e1-aa10-a4f5bb1d73d3",
+          "temperature_analysis": "Current temperature is 89.6C which is 0.4C below safe limit (90C).",
+          "failure_explanation": "Model predicted warning due to no major threshold breach. Top contributors: vibration_flow_ratio (0.213), stress_index (0.171), pressure (0.128).",
+          "maintenance_time_prediction": "Machine can operate safely for approximately 6-8 hours before maintenance is required.",
+          "final_status_summary": "Final status is WARNING at 73.2% failure probability.",
+          "maintenance_schedule": "2026-04-03T17:05:02.416456+00:00",
+          "root_cause": "No dominant abnormal sensor signal identified.",
+          "recommended_action": "Schedule targeted inspection, recalibrate sensors, and monitor trend every 30 minutes until stability is restored.",
+          "scheduled_maintenance": "2026-04-03T17:05:02.416456Z",
+          "full_report": "Machine: COMP_2\nPredicted failure probability: 73.2%\nStatus: warning\nTemperature analysis: Current temperature is 89.6C which is 0.4C below safe limit (90C).\nFailure explanation: Model classified status as warning. Primary observed signals: no major abnormal sensor spike. Top contributing model features: vibration_flow_ratio (0.213), stress_index (0.171), pressure (0.128).\nRoot cause: No dominant abnormal sensor signal identified.\nRecommended action: Schedule targeted inspection, recalibrate sensors, and monitor trend every 30 minutes until stability is restored.\nMaintenance time prediction: Machine can operate safely for approximately 6-8 hours before maintenance is required.\nMaintenance schedule: Maintenance window within 8 hours.",
+          "email_sent": false,
+          "created_at": "2026-04-03T09:05:02.416456Z",
+          "prediction": "d03c3088-837d-449e-aba0-32878264217f"
+        },
+        "alert": {
+          "id": "799b6dee-caa1-4f0b-9079-413096b7ec8e",
+          "machine_id": "COMP_2",
+          "timestamp": "2026-04-03T09:05:02.430768Z",
+          "prediction": {
+            "id": "d03c3088-837d-449e-aba0-32878264217f",
+            "reading": {
+              "id": "a80e7a5d-2bdf-4ca0-acfb-ecbbb955e4e8",
+              "timestamp": "2026-04-03T09:05:02.399725Z",
+              "machine_id": "COMP_2",
+              "temperature": 89.6,
+              "pressure": 223.7,
+              "vibration": 0.49,
+              "flow_rate": 117.2,
+              "humidity": 49.9,
+              "user": 11
+            },
+            "rf_probability": 0.8119049727322843,
+            "xgb_probability": 0.6528968214988708,
+            "ensemble_probability": 0.7324008971155775,
+            "predicted_failure": true,
+            "status": "warning",
+            "feature_importance": {
+              "machine_id_encoded": 0.06464267522096634,
+              "temperature": 0.10295581817626953,
+              "pressure": 0.12764115631580353,
+              "vibration": 0.06833437830209732,
+              "flow_rate": 0.10238426923751831,
+              "humidity": 0.07791533321142197,
+              "temp_pressure_ratio": 0.07221047580242157,
+              "vibration_flow_ratio": 0.21263864636421204,
+              "stress_index": 0.1712772399187088
+            },
+            "created_at": "2026-04-03T09:05:02.414453Z"
+          },
+          "severity": "high",
+          "message": "COMP_2 predicted failure at 73.2% probability.",
+          "is_resolved": false,
+          "created_at": "2026-04-03T09:05:02.430768Z"
+        },
+        "sensor_statuses": {
+          "temperature": "normal",
+          "pressure": "normal",
+          "vibration": "normal",
+          "flow_rate": "normal",
+          "humidity": "normal"
+        },
+        "engineered_features": {
+          "temp_pressure_ratio": 0.400536430931889,
+          "vibration_flow_ratio": 0.004180887336340552,
+          "stress_index": 43.903999999999996
+        },
+        "risk_layer": {
+          "base_probability": 0.7324008971155775,
+          "risk_adjustment": 0.0,
+          "calibrated_probability": 0.7324008971155775,
+          "adjustments_by_sensor": {}
+        },
+        "machine_encoding_note": null
+      },
+      "parsed": {
+        "reading_id": "a80e7a5d-2bdf-4ca0-acfb-ecbbb955e4e8",
+        "prediction_id": "d03c3088-837d-449e-aba0-32878264217f",
+        "predicted_status": "warning",
+        "predicted_failure": true,
+        "ensemble_probability": 0.7324008971155775,
+        "report_id": "976b5960-a30f-48e1-aa10-a4f5bb1d73d3",
+        "alert_id": "799b6dee-caa1-4f0b-9079-413096b7ec8e"
+      }
+    },
+    {
+      "case_id": 5,
+      "request": {
+        "machine_id": "VALVE_1",
+        "temperature": 92.4,
+        "pressure": 231.5,
+        "vibration": 0.54,
+        "flow_rate": 113.9,
+        "humidity": 52.1
+      },
+      "http_status": 200,
+      "response": {
+        "reading_id": "75c86a83-9a5c-4f80-b483-44522ea47cde",
+        "prediction": {
+          "id": "ee080729-f72c-4ec4-8c68-77b4ffd950d2",
+          "reading": {
+            "id": "75c86a83-9a5c-4f80-b483-44522ea47cde",
+            "timestamp": "2026-04-03T09:05:02.438782Z",
+            "machine_id": "VALVE_1",
+            "temperature": 92.4,
+            "pressure": 231.5,
+            "vibration": 0.54,
+            "flow_rate": 113.9,
+            "humidity": 52.1,
+            "user": 11
+          },
+          "rf_probability": 0.9066213116357636,
+          "xgb_probability": 0.9162964820861816,
+          "ensemble_probability": 0.9621588968609728,
+          "predicted_failure": true,
+          "status": "critical",
+          "feature_importance": {
+            "machine_id_encoded": 0.06464267522096634,
+            "temperature": 0.10295581817626953,
+            "pressure": 0.12764115631580353,
+            "vibration": 0.06833437830209732,
+            "flow_rate": 0.10238426923751831,
+            "humidity": 0.07791533321142197,
+            "temp_pressure_ratio": 0.07221047580242157,
+            "vibration_flow_ratio": 0.21263864636421204,
+            "stress_index": 0.1712772399187088
+          },
+          "created_at": "2026-04-03T09:05:02.454939Z"
+        },
+        "report": {
+          "id": "d27a50a7-ebc5-4350-8d83-054180e34914",
+          "temperature_analysis": "Current temperature is 92.4C which is 2.4C ABOVE safe limit (90C).",
+          "failure_explanation": "Model predicted critical due to temperature above threshold, pressure above threshold, vibration above threshold, flow rate below threshold, humidity above threshold. Top contributors: vibration_flow_ratio (0.213), stress_index (0.171), pressure (0.128).",
+          "maintenance_time_prediction": "Machine can operate safely for approximately 2-4 hours before maintenance is required.",
+          "final_status_summary": "Final status is CRITICAL at 96.2% failure probability.",
+          "maintenance_schedule": "2026-04-03T11:05:02.457443+00:00",
+          "root_cause": "Likely driven by elevated temperature, high pressure, abnormal vibration, reduced flow rate, high ambient humidity.",
+          "recommended_action": "Immediately isolate the unit, inspect bearings and seals, verify pressure relief path, and perform thermal and vibration diagnostics before restart.",
+          "scheduled_maintenance": "2026-04-03T11:05:02.457443Z",
+          "full_report": "Machine: VALVE_1\nPredicted failure probability: 96.2%\nStatus: critical\nTemperature analysis: Current temperature is 92.4C which is 2.4C ABOVE safe limit (90C).\nFailure explanation: Model classified status as critical. Primary observed signals: temperature above safety threshold, pressure above expected operating band, high vibration signature, flow rate drop, high ambient humidity. Top contributing model features: vibration_flow_ratio (0.213), stress_index (0.171), pressure (0.128).\nRoot cause: Likely driven by elevated temperature, high pressure, abnormal vibration, reduced flow rate, high ambient humidity.\nRecommended action: Immediately isolate the unit, inspect bearings and seals, verify pressure relief path, and perform thermal and vibration diagnostics before restart.\nMaintenance time prediction: Machine can operate safely for approximately 2-4 hours before maintenance is required.\nMaintenance schedule: Immediate maintenance window (within 2 hours).",
+          "email_sent": false,
+          "created_at": "2026-04-03T09:05:02.457443Z",
+          "prediction": "ee080729-f72c-4ec4-8c68-77b4ffd950d2"
+        },
+        "alert": {
+          "id": "91c2b6fc-dc82-4afe-b212-e610749df717",
+          "machine_id": "VALVE_1",
+          "timestamp": "2026-04-03T09:05:02.458191Z",
+          "prediction": {
+            "id": "ee080729-f72c-4ec4-8c68-77b4ffd950d2",
+            "reading": {
+              "id": "75c86a83-9a5c-4f80-b483-44522ea47cde",
+              "timestamp": "2026-04-03T09:05:02.438782Z",
+              "machine_id": "VALVE_1",
+              "temperature": 92.4,
+              "pressure": 231.5,
+              "vibration": 0.54,
+              "flow_rate": 113.9,
+              "humidity": 52.1,
+              "user": 11
+            },
+            "rf_probability": 0.9066213116357636,
+            "xgb_probability": 0.9162964820861816,
+            "ensemble_probability": 0.9621588968609728,
+            "predicted_failure": true,
+            "status": "critical",
+            "feature_importance": {
+              "machine_id_encoded": 0.06464267522096634,
+              "temperature": 0.10295581817626953,
+              "pressure": 0.12764115631580353,
+              "vibration": 0.06833437830209732,
+              "flow_rate": 0.10238426923751831,
+              "humidity": 0.07791533321142197,
+              "temp_pressure_ratio": 0.07221047580242157,
+              "vibration_flow_ratio": 0.21263864636421204,
+              "stress_index": 0.1712772399187088
+            },
+            "created_at": "2026-04-03T09:05:02.454939Z"
+          },
+          "severity": "critical",
+          "message": "VALVE_1 predicted failure at 96.2% probability.",
+          "is_resolved": false,
+          "created_at": "2026-04-03T09:05:02.458191Z"
+        },
+        "sensor_statuses": {
+          "temperature": "high",
+          "pressure": "high",
+          "vibration": "high",
+          "flow_rate": "low",
+          "humidity": "high"
+        },
+        "engineered_features": {
+          "temp_pressure_ratio": 0.39913606739034097,
+          "vibration_flow_ratio": 0.004741000836338887,
+          "stress_index": 49.89600000000001
+        },
+        "risk_layer": {
+          "base_probability": 0.9114588968609727,
+          "risk_adjustment": 0.0507,
+          "calibrated_probability": 0.9621588968609728,
+          "adjustments_by_sensor": {
+            "temperature": 0.024,
+            "pressure": 0.005,
+            "vibration": 0.012,
+            "flow_rate": 0.0055,
+            "humidity": 0.0042
+          }
+        },
+        "machine_encoding_note": null
+      },
+      "parsed": {
+        "reading_id": "75c86a83-9a5c-4f80-b483-44522ea47cde",
+        "prediction_id": "ee080729-f72c-4ec4-8c68-77b4ffd950d2",
+        "predicted_status": "critical",
+        "predicted_failure": true,
+        "ensemble_probability": 0.9621588968609728,
+        "report_id": "d27a50a7-ebc5-4350-8d83-054180e34914",
+        "alert_id": "91c2b6fc-dc82-4afe-b212-e610749df717"
+      }
+    },
+    {
+      "case_id": 6,
+      "request": {
+        "machine_id": "VALVE_2",
+        "temperature": 94.1,
+        "pressure": 236.9,
+        "vibration": 0.58,
+        "flow_rate": 111.8,
+        "humidity": 54.3
+      },
+      "http_status": 200,
+      "response": {
+        "reading_id": "b26a012f-1d23-4c1b-babd-2e43c092a542",
+        "prediction": {
+          "id": "f666501d-a5a3-4759-a173-29dadf9bf1e3",
+          "reading": {
+            "id": "b26a012f-1d23-4c1b-babd-2e43c092a542",
+            "timestamp": "2026-04-03T09:05:02.466278Z",
+            "machine_id": "VALVE_2",
+            "temperature": 94.1,
+            "pressure": 236.9,
+            "vibration": 0.58,
+            "flow_rate": 111.8,
+            "humidity": 54.3,
+            "user": 11
+          },
+          "rf_probability": 0.935770959040572,
+          "xgb_probability": 0.9556570053100586,
+          "ensemble_probability": 0.99,
+          "predicted_failure": true,
+          "status": "critical",
+          "feature_importance": {
+            "machine_id_encoded": 0.06464267522096634,
+            "temperature": 0.10295581817626953,
+            "pressure": 0.12764115631580353,
+            "vibration": 0.06833437830209732,
+            "flow_rate": 0.10238426923751831,
+            "humidity": 0.07791533321142197,
+            "temp_pressure_ratio": 0.07221047580242157,
+            "vibration_flow_ratio": 0.21263864636421204,
+            "stress_index": 0.1712772399187088
+          },
+          "created_at": "2026-04-03T09:05:02.482947Z"
+        },
+        "report": {
+          "id": "03fa4de2-30b3-4dd5-bd0f-de1b0b53d983",
+          "temperature_analysis": "Current temperature is 94.1C which is 4.1C ABOVE safe limit (90C).",
+          "failure_explanation": "Model predicted critical due to temperature above threshold, pressure above threshold, vibration above threshold, flow rate below threshold, humidity above threshold. Top contributors: vibration_flow_ratio (0.213), stress_index (0.171), pressure (0.128).",
+          "maintenance_time_prediction": "Machine can operate safely for approximately 2-4 hours before maintenance is required.",
+          "final_status_summary": "Final status is CRITICAL at 99.0% failure probability.",
+          "maintenance_schedule": "2026-04-03T11:05:02.482947+00:00",
+          "root_cause": "Likely driven by elevated temperature, high pressure, abnormal vibration, reduced flow rate, high ambient humidity.",
+          "recommended_action": "Immediately isolate the unit, inspect bearings and seals, verify pressure relief path, and perform thermal and vibration diagnostics before restart.",
+          "scheduled_maintenance": "2026-04-03T11:05:02.482947Z",
+          "full_report": "Machine: VALVE_2\nPredicted failure probability: 99.0%\nStatus: critical\nTemperature analysis: Current temperature is 94.1C which is 4.1C ABOVE safe limit (90C).\nFailure explanation: Model classified status as critical. Primary observed signals: temperature above safety threshold, pressure above expected operating band, high vibration signature, flow rate drop, high ambient humidity. Top contributing model features: vibration_flow_ratio (0.213), stress_index (0.171), pressure (0.128).\nRoot cause: Likely driven by elevated temperature, high pressure, abnormal vibration, reduced flow rate, high ambient humidity.\nRecommended action: Immediately isolate the unit, inspect bearings and seals, verify pressure relief path, and perform thermal and vibration diagnostics before restart.\nMaintenance time prediction: Machine can operate safely for approximately 2-4 hours before maintenance is required.\nMaintenance schedule: Immediate maintenance window (within 2 hours).",
+          "email_sent": false,
+          "created_at": "2026-04-03T09:05:02.482947Z",
+          "prediction": "f666501d-a5a3-4759-a173-29dadf9bf1e3"
+        },
+        "alert": {
+          "id": "1e5adff3-e53c-4828-a9ac-f8480029da5e",
+          "machine_id": "VALVE_2",
+          "timestamp": "2026-04-03T09:05:02.484950Z",
+          "prediction": {
+            "id": "f666501d-a5a3-4759-a173-29dadf9bf1e3",
+            "reading": {
+              "id": "b26a012f-1d23-4c1b-babd-2e43c092a542",
+              "timestamp": "2026-04-03T09:05:02.466278Z",
+              "machine_id": "VALVE_2",
+              "temperature": 94.1,
+              "pressure": 236.9,
+              "vibration": 0.58,
+              "flow_rate": 111.8,
+              "humidity": 54.3,
+              "user": 11
+            },
+            "rf_probability": 0.935770959040572,
+            "xgb_probability": 0.9556570053100586,
+            "ensemble_probability": 0.99,
+            "predicted_failure": true,
+            "status": "critical",
+            "feature_importance": {
+              "machine_id_encoded": 0.06464267522096634,
+              "temperature": 0.10295581817626953,
+              "pressure": 0.12764115631580353,
+              "vibration": 0.06833437830209732,
+              "flow_rate": 0.10238426923751831,
+              "humidity": 0.07791533321142197,
+              "temp_pressure_ratio": 0.07221047580242157,
+              "vibration_flow_ratio": 0.21263864636421204,
+              "stress_index": 0.1712772399187088
+            },
+            "created_at": "2026-04-03T09:05:02.482947Z"
+          },
+          "severity": "critical",
+          "message": "VALVE_2 predicted failure at 99.0% probability.",
+          "is_resolved": false,
+          "created_at": "2026-04-03T09:05:02.484950Z"
+        },
+        "sensor_statuses": {
+          "temperature": "high",
+          "pressure": "high",
+          "vibration": "high",
+          "flow_rate": "low",
+          "humidity": "high"
+        },
+        "engineered_features": {
+          "temp_pressure_ratio": 0.3972140126753313,
+          "vibration_flow_ratio": 0.005187835373990739,
+          "stress_index": 54.577999999999996
+        },
+        "risk_layer": {
+          "base_probability": 0.9457139821753153,
+          "risk_adjustment": 0.1126,
+          "calibrated_probability": 0.99,
+          "adjustments_by_sensor": {
+            "temperature": 0.041,
+            "pressure": 0.023,
+            "vibration": 0.024,
+            "flow_rate": 0.016,
+            "humidity": 0.0086
+          }
+        },
+        "machine_encoding_note": null
+      },
+      "parsed": {
+        "reading_id": "b26a012f-1d23-4c1b-babd-2e43c092a542",
+        "prediction_id": "f666501d-a5a3-4759-a173-29dadf9bf1e3",
+        "predicted_status": "critical",
+        "predicted_failure": true,
+        "ensemble_probability": 0.99,
+        "report_id": "03fa4de2-30b3-4dd5-bd0f-de1b0b53d983",
+        "alert_id": "1e5adff3-e53c-4828-a9ac-f8480029da5e"
+      }
+    },
+    {
+      "case_id": 7,
+      "request": {
+        "machine_id": "PUMP_1",
+        "temperature": 98.7,
+        "pressure": 245.2,
+        "vibration": 0.64,
+        "flow_rate": 106.4,
+        "humidity": 57.7
+      },
+      "http_status": 200,
+      "response": {
+        "reading_id": "1672b86f-75a5-4573-8033-35e4927e0e80",
+        "prediction": {
+          "id": "d9681e33-d6b4-4720-9e83-104f627621cd",
+          "reading": {
+            "id": "1672b86f-75a5-4573-8033-35e4927e0e80",
+            "timestamp": "2026-04-03T09:05:02.491531Z",
+            "machine_id": "PUMP_1",
+            "temperature": 98.7,
+            "pressure": 245.2,
+            "vibration": 0.64,
+            "flow_rate": 106.4,
+            "humidity": 57.7,
+            "user": 11
+          },
+          "rf_probability": 0.835502983194224,
+          "xgb_probability": 0.9326579570770264,
+          "ensemble_probability": 0.99,
+          "predicted_failure": true,
+          "status": "critical",
+          "feature_importance": {
+            "machine_id_encoded": 0.06464267522096634,
+            "temperature": 0.10295581817626953,
+            "pressure": 0.12764115631580353,
+            "vibration": 0.06833437830209732,
+            "flow_rate": 0.10238426923751831,
+            "humidity": 0.07791533321142197,
+            "temp_pressure_ratio": 0.07221047580242157,
+            "vibration_flow_ratio": 0.21263864636421204,
+            "stress_index": 0.1712772399187088
+          },
+          "created_at": "2026-04-03T09:05:02.507383Z"
+        },
+        "report": {
+          "id": "6d6caa79-7a28-428c-80fe-a1fcc1974782",
+          "temperature_analysis": "Current temperature is 98.7C which is 8.7C ABOVE safe limit (90C).",
+          "failure_explanation": "Model predicted critical due to temperature above threshold, pressure above threshold, vibration above threshold, flow rate below threshold, humidity above threshold. Top contributors: vibration_flow_ratio (0.213), stress_index (0.171), pressure (0.128).",
+          "maintenance_time_prediction": "Machine can operate safely for approximately 2-4 hours before maintenance is required.",
+          "final_status_summary": "Final status is CRITICAL at 99.0% failure probability.",
+          "maintenance_schedule": "2026-04-03T11:05:02.508523+00:00",
+          "root_cause": "Likely driven by elevated temperature, high pressure, abnormal vibration, reduced flow rate, high ambient humidity.",
+          "recommended_action": "Immediately isolate the unit, inspect bearings and seals, verify pressure relief path, and perform thermal and vibration diagnostics before restart.",
+          "scheduled_maintenance": "2026-04-03T11:05:02.508523Z",
+          "full_report": "Machine: PUMP_1\nPredicted failure probability: 99.0%\nStatus: critical\nTemperature analysis: Current temperature is 98.7C which is 8.7C ABOVE safe limit (90C).\nFailure explanation: Model classified status as critical. Primary observed signals: temperature above safety threshold, pressure above expected operating band, high vibration signature, flow rate drop, high ambient humidity. Top contributing model features: vibration_flow_ratio (0.213), stress_index (0.171), pressure (0.128).\nRoot cause: Likely driven by elevated temperature, high pressure, abnormal vibration, reduced flow rate, high ambient humidity.\nRecommended action: Immediately isolate the unit, inspect bearings and seals, verify pressure relief path, and perform thermal and vibration diagnostics before restart.\nMaintenance time prediction: Machine can operate safely for approximately 2-4 hours before maintenance is required.\nMaintenance schedule: Immediate maintenance window (within 2 hours).",
+          "email_sent": false,
+          "created_at": "2026-04-03T09:05:02.508523Z",
+          "prediction": "d9681e33-d6b4-4720-9e83-104f627621cd"
+        },
+        "alert": {
+          "id": "8936dc1c-314d-4d6a-bf2f-f49c03f25b55",
+          "machine_id": "PUMP_1",
+          "timestamp": "2026-04-03T09:05:02.510578Z",
+          "prediction": {
+            "id": "d9681e33-d6b4-4720-9e83-104f627621cd",
+            "reading": {
+              "id": "1672b86f-75a5-4573-8033-35e4927e0e80",
+              "timestamp": "2026-04-03T09:05:02.491531Z",
+              "machine_id": "PUMP_1",
+              "temperature": 98.7,
+              "pressure": 245.2,
+              "vibration": 0.64,
+              "flow_rate": 106.4,
+              "humidity": 57.7,
+              "user": 11
+            },
+            "rf_probability": 0.835502983194224,
+            "xgb_probability": 0.9326579570770264,
+            "ensemble_probability": 0.99,
+            "predicted_failure": true,
+            "status": "critical",
+            "feature_importance": {
+              "machine_id_encoded": 0.06464267522096634,
+              "temperature": 0.10295581817626953,
+              "pressure": 0.12764115631580353,
+              "vibration": 0.06833437830209732,
+              "flow_rate": 0.10238426923751831,
+              "humidity": 0.07791533321142197,
+              "temp_pressure_ratio": 0.07221047580242157,
+              "vibration_flow_ratio": 0.21263864636421204,
+              "stress_index": 0.1712772399187088
+            },
+            "created_at": "2026-04-03T09:05:02.507383Z"
+          },
+          "severity": "critical",
+          "message": "PUMP_1 predicted failure at 99.0% probability.",
+          "is_resolved": false,
+          "created_at": "2026-04-03T09:05:02.510578Z"
+        },
+        "sensor_statuses": {
+          "temperature": "high",
+          "pressure": "high",
+          "vibration": "high",
+          "flow_rate": "low",
+          "humidity": "high"
+        },
+        "engineered_features": {
+          "temp_pressure_ratio": 0.4025285464823469,
+          "vibration_flow_ratio": 0.006015037537452654,
+          "stress_index": 63.168000000000006
+        },
+        "risk_layer": {
+          "base_probability": 0.8840804701356252,
+          "risk_adjustment": 0.2381,
+          "calibrated_probability": 0.99,
+          "adjustments_by_sensor": {
+            "temperature": 0.087,
+            "pressure": 0.0507,
+            "vibration": 0.042,
+            "flow_rate": 0.043,
+            "humidity": 0.0154
+          }
+        },
+        "machine_encoding_note": null
+      },
+      "parsed": {
+        "reading_id": "1672b86f-75a5-4573-8033-35e4927e0e80",
+        "prediction_id": "d9681e33-d6b4-4720-9e83-104f627621cd",
+        "predicted_status": "critical",
+        "predicted_failure": true,
+        "ensemble_probability": 0.99,
+        "report_id": "6d6caa79-7a28-428c-80fe-a1fcc1974782",
+        "alert_id": "8936dc1c-314d-4d6a-bf2f-f49c03f25b55"
+      }
+    },
+    {
+      "case_id": 8,
+      "request": {
+        "machine_id": "PUMP_2",
+        "temperature": 101.3,
+        "pressure": 252.6,
+        "vibration": 0.69,
+        "flow_rate": 101.9,
+        "humidity": 60.2
+      },
+      "http_status": 200,
+      "response": {
+        "reading_id": "6b94a6d4-9264-40fa-ba18-16df32f62fa7",
+        "prediction": {
+          "id": "752e859f-e31f-4371-a709-de71842451e1",
+          "reading": {
+            "id": "6b94a6d4-9264-40fa-ba18-16df32f62fa7",
+            "timestamp": "2026-04-03T09:05:02.516591Z",
+            "machine_id": "PUMP_2",
+            "temperature": 101.3,
+            "pressure": 252.6,
+            "vibration": 0.69,
+            "flow_rate": 101.9,
+            "humidity": 60.2,
+            "user": 11
+          },
+          "rf_probability": 0.8264539585564796,
+          "xgb_probability": 0.9842544794082642,
+          "ensemble_probability": 0.99,
+          "predicted_failure": true,
+          "status": "critical",
+          "feature_importance": {
+            "machine_id_encoded": 0.06464267522096634,
+            "temperature": 0.10295581817626953,
+            "pressure": 0.12764115631580353,
+            "vibration": 0.06833437830209732,
+            "flow_rate": 0.10238426923751831,
+            "humidity": 0.07791533321142197,
+            "temp_pressure_ratio": 0.07221047580242157,
+            "vibration_flow_ratio": 0.21263864636421204,
+            "stress_index": 0.1712772399187088
+          },
+          "created_at": "2026-04-03T09:05:02.534037Z"
+        },
+        "report": {
+          "id": "48e20c82-488a-4a4e-a814-4b048e0401f5",
+          "temperature_analysis": "Current temperature is 101.3C which is 11.3C ABOVE safe limit (90C).",
+          "failure_explanation": "Model predicted critical due to temperature above threshold, pressure above threshold, vibration above threshold, flow rate below threshold, humidity above threshold. Top contributors: vibration_flow_ratio (0.213), stress_index (0.171), pressure (0.128).",
+          "maintenance_time_prediction": "Machine can operate safely for approximately 2-4 hours before maintenance is required.",
+          "final_status_summary": "Final status is CRITICAL at 99.0% failure probability.",
+          "maintenance_schedule": "2026-04-03T11:05:02.536040+00:00",
+          "root_cause": "Likely driven by elevated temperature, high pressure, abnormal vibration, reduced flow rate, high ambient humidity.",
+          "recommended_action": "Immediately isolate the unit, inspect bearings and seals, verify pressure relief path, and perform thermal and vibration diagnostics before restart.",
+          "scheduled_maintenance": "2026-04-03T11:05:02.536040Z",
+          "full_report": "Machine: PUMP_2\nPredicted failure probability: 99.0%\nStatus: critical\nTemperature analysis: Current temperature is 101.3C which is 11.3C ABOVE safe limit (90C).\nFailure explanation: Model classified status as critical. Primary observed signals: temperature above safety threshold, pressure above expected operating band, high vibration signature, flow rate drop, high ambient humidity. Top contributing model features: vibration_flow_ratio (0.213), stress_index (0.171), pressure (0.128).\nRoot cause: Likely driven by elevated temperature, high pressure, abnormal vibration, reduced flow rate, high ambient humidity.\nRecommended action: Immediately isolate the unit, inspect bearings and seals, verify pressure relief path, and perform thermal and vibration diagnostics before restart.\nMaintenance time prediction: Machine can operate safely for approximately 2-4 hours before maintenance is required.\nMaintenance schedule: Immediate maintenance window (within 2 hours).",
+          "email_sent": false,
+          "created_at": "2026-04-03T09:05:02.536040Z",
+          "prediction": "752e859f-e31f-4371-a709-de71842451e1"
+        },
+        "alert": {
+          "id": "ed90ee65-0da3-4584-af2e-245bd44d29ee",
+          "machine_id": "PUMP_2",
+          "timestamp": "2026-04-03T09:05:02.538044Z",
+          "prediction": {
+            "id": "752e859f-e31f-4371-a709-de71842451e1",
+            "reading": {
+              "id": "6b94a6d4-9264-40fa-ba18-16df32f62fa7",
+              "timestamp": "2026-04-03T09:05:02.516591Z",
+              "machine_id": "PUMP_2",
+              "temperature": 101.3,
+              "pressure": 252.6,
+              "vibration": 0.69,
+              "flow_rate": 101.9,
+              "humidity": 60.2,
+              "user": 11
+            },
+            "rf_probability": 0.8264539585564796,
+            "xgb_probability": 0.9842544794082642,
+            "ensemble_probability": 0.99,
+            "predicted_failure": true,
+            "status": "critical",
+            "feature_importance": {
+              "machine_id_encoded": 0.06464267522096634,
+              "temperature": 0.10295581817626953,
+              "pressure": 0.12764115631580353,
+              "vibration": 0.06833437830209732,
+              "flow_rate": 0.10238426923751831,
+              "humidity": 0.07791533321142197,
+              "temp_pressure_ratio": 0.07221047580242157,
+              "vibration_flow_ratio": 0.21263864636421204,
+              "stress_index": 0.1712772399187088
+            },
+            "created_at": "2026-04-03T09:05:02.534037Z"
+          },
+          "severity": "critical",
+          "message": "PUMP_2 predicted failure at 99.0% probability.",
+          "is_resolved": false,
+          "created_at": "2026-04-03T09:05:02.538044Z"
+        },
+        "sensor_statuses": {
+          "temperature": "high",
+          "pressure": "high",
+          "vibration": "high",
+          "flow_rate": "low",
+          "humidity": "high"
+        },
+        "engineered_features": {
+          "temp_pressure_ratio": 0.4010292937409767,
+          "vibration_flow_ratio": 0.006771344388897503,
+          "stress_index": 69.89699999999999
+        },
+        "risk_layer": {
+          "base_probability": 0.9053542189823719,
+          "risk_adjustment": 0.3312,
+          "calibrated_probability": 0.99,
+          "adjustments_by_sensor": {
+            "temperature": 0.113,
+            "pressure": 0.0753,
+            "vibration": 0.057,
+            "flow_rate": 0.0655,
+            "humidity": 0.0204
+          }
+        },
+        "machine_encoding_note": null
+      },
+      "parsed": {
+        "reading_id": "6b94a6d4-9264-40fa-ba18-16df32f62fa7",
+        "prediction_id": "752e859f-e31f-4371-a709-de71842451e1",
+        "predicted_status": "critical",
+        "predicted_failure": true,
+        "ensemble_probability": 0.99,
+        "report_id": "48e20c82-488a-4a4e-a814-4b048e0401f5",
+        "alert_id": "ed90ee65-0da3-4584-af2e-245bd44d29ee"
+      }
+    },
+    {
+      "case_id": 9,
+      "request": {
+        "machine_id": "COMP_1",
+        "temperature": 104.8,
+        "pressure": 260.8,
+        "vibration": 0.73,
+        "flow_rate": 97.6,
+        "humidity": 62.9
+      },
+      "http_status": 200,
+      "response": {
+        "reading_id": "071627d2-e7cc-4900-bf25-742f0a603a82",
+        "prediction": {
+          "id": "119504a1-d680-4824-9773-6d377105b90d",
+          "reading": {
+            "id": "071627d2-e7cc-4900-bf25-742f0a603a82",
+            "timestamp": "2026-04-03T09:05:02.543590Z",
+            "machine_id": "COMP_1",
+            "temperature": 104.8,
+            "pressure": 260.8,
+            "vibration": 0.73,
+            "flow_rate": 97.6,
+            "humidity": 62.9,
+            "user": 11
+          },
+          "rf_probability": 0.7360508063832996,
+          "xgb_probability": 0.9685418605804443,
+          "ensemble_probability": 0.99,
+          "predicted_failure": true,
+          "status": "critical",
+          "feature_importance": {
+            "machine_id_encoded": 0.06464267522096634,
+            "temperature": 0.10295581817626953,
+            "pressure": 0.12764115631580353,
+            "vibration": 0.06833437830209732,
+            "flow_rate": 0.10238426923751831,
+            "humidity": 0.07791533321142197,
+            "temp_pressure_ratio": 0.07221047580242157,
+            "vibration_flow_ratio": 0.21263864636421204,
+            "stress_index": 0.1712772399187088
+          },
+          "created_at": "2026-04-03T09:05:02.559615Z"
+        },
+        "report": {
+          "id": "69b00fd7-f2fa-4a9d-bfa2-266cf9ebc941",
+          "temperature_analysis": "Current temperature is 104.8C which is 14.8C ABOVE safe limit (90C).",
+          "failure_explanation": "Model predicted critical due to temperature above threshold, pressure above threshold, vibration above threshold, flow rate below threshold, humidity above threshold. Top contributors: vibration_flow_ratio (0.213), stress_index (0.171), pressure (0.128).",
+          "maintenance_time_prediction": "Machine can operate safely for approximately 2-4 hours before maintenance is required.",
+          "final_status_summary": "Final status is CRITICAL at 99.0% failure probability.",
+          "maintenance_schedule": "2026-04-03T11:05:02.561802+00:00",
+          "root_cause": "Likely driven by elevated temperature, high pressure, abnormal vibration, reduced flow rate, high ambient humidity.",
+          "recommended_action": "Immediately isolate the unit, inspect bearings and seals, verify pressure relief path, and perform thermal and vibration diagnostics before restart.",
+          "scheduled_maintenance": "2026-04-03T11:05:02.561802Z",
+          "full_report": "Machine: COMP_1\nPredicted failure probability: 99.0%\nStatus: critical\nTemperature analysis: Current temperature is 104.8C which is 14.8C ABOVE safe limit (90C).\nFailure explanation: Model classified status as critical. Primary observed signals: temperature above safety threshold, pressure above expected operating band, high vibration signature, flow rate drop, high ambient humidity. Top contributing model features: vibration_flow_ratio (0.213), stress_index (0.171), pressure (0.128).\nRoot cause: Likely driven by elevated temperature, high pressure, abnormal vibration, reduced flow rate, high ambient humidity.\nRecommended action: Immediately isolate the unit, inspect bearings and seals, verify pressure relief path, and perform thermal and vibration diagnostics before restart.\nMaintenance time prediction: Machine can operate safely for approximately 2-4 hours before maintenance is required.\nMaintenance schedule: Immediate maintenance window (within 2 hours).",
+          "email_sent": false,
+          "created_at": "2026-04-03T09:05:02.561802Z",
+          "prediction": "119504a1-d680-4824-9773-6d377105b90d"
+        },
+        "alert": {
+          "id": "7ae0d941-c9d5-4e64-9a09-07226ddbe02e",
+          "machine_id": "COMP_1",
+          "timestamp": "2026-04-03T09:05:02.561802Z",
+          "prediction": {
+            "id": "119504a1-d680-4824-9773-6d377105b90d",
+            "reading": {
+              "id": "071627d2-e7cc-4900-bf25-742f0a603a82",
+              "timestamp": "2026-04-03T09:05:02.543590Z",
+              "machine_id": "COMP_1",
+              "temperature": 104.8,
+              "pressure": 260.8,
+              "vibration": 0.73,
+              "flow_rate": 97.6,
+              "humidity": 62.9,
+              "user": 11
+            },
+            "rf_probability": 0.7360508063832996,
+            "xgb_probability": 0.9685418605804443,
+            "ensemble_probability": 0.99,
+            "predicted_failure": true,
+            "status": "critical",
+            "feature_importance": {
+              "machine_id_encoded": 0.06464267522096634,
+              "temperature": 0.10295581817626953,
+              "pressure": 0.12764115631580353,
+              "vibration": 0.06833437830209732,
+              "flow_rate": 0.10238426923751831,
+              "humidity": 0.07791533321142197,
+              "temp_pressure_ratio": 0.07221047580242157,
+              "vibration_flow_ratio": 0.21263864636421204,
+              "stress_index": 0.1712772399187088
+            },
+            "created_at": "2026-04-03T09:05:02.559615Z"
+          },
+          "severity": "critical",
+          "message": "COMP_1 predicted failure at 99.0% probability.",
+          "is_resolved": false,
+          "created_at": "2026-04-03T09:05:02.561802Z"
+        },
+        "sensor_statuses": {
+          "temperature": "high",
+          "pressure": "high",
+          "vibration": "high",
+          "flow_rate": "low",
+          "humidity": "high"
+        },
+        "engineered_features": {
+          "temp_pressure_ratio": 0.4018404892567466,
+          "vibration_flow_ratio": 0.007479508120087007,
+          "stress_index": 76.50399999999999
+        },
+        "risk_layer": {
+          "base_probability": 0.852296333481872,
+          "risk_adjustment": 0.4228,
+          "calibrated_probability": 0.99,
+          "adjustments_by_sensor": {
+            "temperature": 0.148,
+            "pressure": 0.1,
+            "vibration": 0.069,
+            "flow_rate": 0.08,
+            "humidity": 0.0258
+          }
+        },
+        "machine_encoding_note": null
+      },
+      "parsed": {
+        "reading_id": "071627d2-e7cc-4900-bf25-742f0a603a82",
+        "prediction_id": "119504a1-d680-4824-9773-6d377105b90d",
+        "predicted_status": "critical",
+        "predicted_failure": true,
+        "ensemble_probability": 0.99,
+        "report_id": "69b00fd7-f2fa-4a9d-bfa2-266cf9ebc941",
+        "alert_id": "7ae0d941-c9d5-4e64-9a09-07226ddbe02e"
+      }
+    },
+    {
+      "case_id": 10,
+      "request": {
+        "machine_id": "COMP_2",
+        "temperature": 108.2,
+        "pressure": 271.4,
+        "vibration": 0.77,
+        "flow_rate": 92.8,
+        "humidity": 64.1
+      },
+      "http_status": 200,
+      "response": {
+        "reading_id": "567fcced-bba2-4ba7-8f66-74b65b72000d",
+        "prediction": {
+          "id": "8e0ccab4-6619-41dc-8a2a-35415650dbb0",
+          "reading": {
+            "id": "567fcced-bba2-4ba7-8f66-74b65b72000d",
+            "timestamp": "2026-04-03T09:05:02.569319Z",
+            "machine_id": "COMP_2",
+            "temperature": 108.2,
+            "pressure": 271.4,
+            "vibration": 0.77,
+            "flow_rate": 92.8,
+            "humidity": 64.1,
+            "user": 11
+          },
+          "rf_probability": 0.7411648548498905,
+          "xgb_probability": 0.9792288541793823,
+          "ensemble_probability": 0.99,
+          "predicted_failure": true,
+          "status": "critical",
+          "feature_importance": {
+            "machine_id_encoded": 0.06464267522096634,
+            "temperature": 0.10295581817626953,
+            "pressure": 0.12764115631580353,
+            "vibration": 0.06833437830209732,
+            "flow_rate": 0.10238426923751831,
+            "humidity": 0.07791533321142197,
+            "temp_pressure_ratio": 0.07221047580242157,
+            "vibration_flow_ratio": 0.21263864636421204,
+            "stress_index": 0.1712772399187088
+          },
+          "created_at": "2026-04-03T09:05:02.585125Z"
+        },
+        "report": {
+          "id": "4ed463cc-83ba-4b6e-afac-f94cfdac1797",
+          "temperature_analysis": "Current temperature is 108.2C which is 18.2C ABOVE safe limit (90C).",
+          "failure_explanation": "Model predicted critical due to temperature above threshold, pressure above threshold, vibration above threshold, flow rate below threshold, humidity above threshold. Top contributors: vibration_flow_ratio (0.213), stress_index (0.171), pressure (0.128).",
+          "maintenance_time_prediction": "Machine can operate safely for approximately 2-4 hours before maintenance is required.",
+          "final_status_summary": "Final status is CRITICAL at 99.0% failure probability.",
+          "maintenance_schedule": "2026-04-03T11:05:02.587129+00:00",
+          "root_cause": "Likely driven by elevated temperature, high pressure, abnormal vibration, reduced flow rate, high ambient humidity.",
+          "recommended_action": "Immediately isolate the unit, inspect bearings and seals, verify pressure relief path, and perform thermal and vibration diagnostics before restart.",
+          "scheduled_maintenance": "2026-04-03T11:05:02.587129Z",
+          "full_report": "Machine: COMP_2\nPredicted failure probability: 99.0%\nStatus: critical\nTemperature analysis: Current temperature is 108.2C which is 18.2C ABOVE safe limit (90C).\nFailure explanation: Model classified status as critical. Primary observed signals: temperature above safety threshold, pressure above expected operating band, high vibration signature, flow rate drop, high ambient humidity. Top contributing model features: vibration_flow_ratio (0.213), stress_index (0.171), pressure (0.128).\nRoot cause: Likely driven by elevated temperature, high pressure, abnormal vibration, reduced flow rate, high ambient humidity.\nRecommended action: Immediately isolate the unit, inspect bearings and seals, verify pressure relief path, and perform thermal and vibration diagnostics before restart.\nMaintenance time prediction: Machine can operate safely for approximately 2-4 hours before maintenance is required.\nMaintenance schedule: Immediate maintenance window (within 2 hours).",
+          "email_sent": false,
+          "created_at": "2026-04-03T09:05:02.587129Z",
+          "prediction": "8e0ccab4-6619-41dc-8a2a-35415650dbb0"
+        },
+        "alert": {
+          "id": "59ddaae2-ac03-41ad-b2dc-44c1e3f39054",
+          "machine_id": "COMP_2",
+          "timestamp": "2026-04-03T09:05:02.587129Z",
+          "prediction": {
+            "id": "8e0ccab4-6619-41dc-8a2a-35415650dbb0",
+            "reading": {
+              "id": "567fcced-bba2-4ba7-8f66-74b65b72000d",
+              "timestamp": "2026-04-03T09:05:02.569319Z",
+              "machine_id": "COMP_2",
+              "temperature": 108.2,
+              "pressure": 271.4,
+              "vibration": 0.77,
+              "flow_rate": 92.8,
+              "humidity": 64.1,
+              "user": 11
+            },
+            "rf_probability": 0.7411648548498905,
+            "xgb_probability": 0.9792288541793823,
+            "ensemble_probability": 0.99,
+            "predicted_failure": true,
+            "status": "critical",
+            "feature_importance": {
+              "machine_id_encoded": 0.06464267522096634,
+              "temperature": 0.10295581817626953,
+              "pressure": 0.12764115631580353,
+              "vibration": 0.06833437830209732,
+              "flow_rate": 0.10238426923751831,
+              "humidity": 0.07791533321142197,
+              "temp_pressure_ratio": 0.07221047580242157,
+              "vibration_flow_ratio": 0.21263864636421204,
+              "stress_index": 0.1712772399187088
+            },
+            "created_at": "2026-04-03T09:05:02.585125Z"
+          },
+          "severity": "critical",
+          "message": "COMP_2 predicted failure at 99.0% probability.",
+          "is_resolved": false,
+          "created_at": "2026-04-03T09:05:02.587129Z"
+        },
+        "sensor_statuses": {
+          "temperature": "high",
+          "pressure": "high",
+          "vibration": "high",
+          "flow_rate": "low",
+          "humidity": "high"
+        },
+        "engineered_features": {
+          "temp_pressure_ratio": 0.39867354311468856,
+          "vibration_flow_ratio": 0.008297413703691664,
+          "stress_index": 83.31400000000001
+        },
+        "risk_layer": {
+          "base_probability": 0.8601968545146363,
+          "risk_adjustment": 0.4692,
+          "calibrated_probability": 0.99,
+          "adjustments_by_sensor": {
+            "temperature": 0.18,
+            "pressure": 0.1,
+            "vibration": 0.081,
+            "flow_rate": 0.08,
+            "humidity": 0.0282
+          }
+        },
+        "machine_encoding_note": null
+      },
+      "parsed": {
+        "reading_id": "567fcced-bba2-4ba7-8f66-74b65b72000d",
+        "prediction_id": "8e0ccab4-6619-41dc-8a2a-35415650dbb0",
+        "predicted_status": "critical",
+        "predicted_failure": true,
+        "ensemble_probability": 0.99,
+        "report_id": "4ed463cc-83ba-4b6e-afac-f94cfdac1797",
+        "alert_id": "59ddaae2-ac03-41ad-b2dc-44c1e3f39054"
+      }
+    }
+  ]
+}

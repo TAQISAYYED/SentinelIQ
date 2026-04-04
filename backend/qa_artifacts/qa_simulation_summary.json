@@ -1,0 +1,141 @@
+{
+  "generated_at": "2026-04-03T08:45:37.688931+00:00",
+  "user": "qa_sim_user",
+  "machines": [
+    "QA_MACHINE_A",
+    "QA_MACHINE_B",
+    "QA_MACHINE_C"
+  ],
+  "entries_per_machine_target": 15,
+  "total_successful_predictions": 45,
+  "total_failed_predictions": 0,
+  "exact_status_accuracy_percent": 71.11,
+  "critical_detection_rate_percent": 100.0,
+  "per_machine_summary": {
+    "QA_MACHINE_A": {
+      "entries": 15,
+      "expected_healthy": 5,
+      "actual_healthy": 5,
+      "exact_match": 10,
+      "expected_warning": 5,
+      "actual_critical": 10,
+      "expected_critical": 5
+    },
+    "QA_MACHINE_B": {
+      "entries": 15,
+      "expected_healthy": 5,
+      "actual_healthy": 5,
+      "exact_match": 12,
+      "expected_warning": 5,
+      "actual_warning": 2,
+      "actual_critical": 8,
+      "expected_critical": 5
+    },
+    "QA_MACHINE_C": {
+      "entries": 15,
+      "expected_healthy": 5,
+      "actual_healthy": 5,
+      "exact_match": 10,
+      "expected_warning": 5,
+      "actual_critical": 10,
+      "expected_critical": 5
+    }
+  },
+  "prediction_failures": [],
+  "history_subset_count": 45,
+  "history_validation_pass_rate_percent": 100.0,
+  "report_count": 30,
+  "report_validation_pass_rate_percent": 100.0,
+  "report_checks_sample": [
+    {
+      "report_id": "07c2b4dc-82c5-4ef7-ad21-5b4157ceb21b",
+      "status_code": 200,
+      "valid": true,
+      "has_root_cause": true,
+      "has_recommended_action": true,
+      "has_prediction_ref": true,
+      "has_created_timestamp": true
+    },
+    {
+      "report_id": "3285ff7a-7cad-4510-b945-0c1b0dafa94b",
+      "status_code": 200,
+      "valid": true,
+      "has_root_cause": true,
+      "has_recommended_action": true,
+      "has_prediction_ref": true,
+      "has_created_timestamp": true
+    },
+    {
+      "report_id": "348724d7-9dd2-4443-ab1d-112a9cce1cb6",
+      "status_code": 200,
+      "valid": true,
+      "has_root_cause": true,
+      "has_recommended_action": true,
+      "has_prediction_ref": true,
+      "has_created_timestamp": true
+    },
+    {
+      "report_id": "370e48bb-a083-468c-8120-ba9e7c48d731",
+      "status_code": 200,
+      "valid": true,
+      "has_root_cause": true,
+      "has_recommended_action": true,
+      "has_prediction_ref": true,
+      "has_created_timestamp": true
+    },
+    {
+      "report_id": "401a8795-56dc-4a54-9fbe-0d96b828ef66",
+      "status_code": 200,
+      "valid": true,
+      "has_root_cause": true,
+      "has_recommended_action": true,
+      "has_prediction_ref": true,
+      "has_created_timestamp": true
+    },
+    {
+      "report_id": "483c043c-8fe8-4a99-91e6-0198b3d31c13",
+      "status_code": 200,
+      "valid": true,
+      "has_root_cause": true,
+      "has_recommended_action": true,
+      "has_prediction_ref": true,
+      "has_created_timestamp": true
+    },
+    {
+      "report_id": "51227dfc-1d4f-4045-a750-4d77230875a0",
+      "status_code": 200,
+      "valid": true,
+      "has_root_cause": true,
+      "has_recommended_action": true,
+      "has_prediction_ref": true,
+      "has_created_timestamp": true
+    },
+    {
+      "report_id": "5bff7c06-cf04-469b-a2fd-3b3d18408971",
+      "status_code": 200,
+      "valid": true,
+      "has_root_cause": true,
+      "has_recommended_action": true,
+      "has_prediction_ref": true,
+      "has_created_timestamp": true
+    },
+    {
+      "report_id": "683ed5c0-47d4-474f-a908-4c347cefe49a",
+      "status_code": 200,
+      "valid": true,
+      "has_root_cause": true,
+      "has_recommended_action": true,
+      "has_prediction_ref": true,
+      "has_created_timestamp": true
+    },
+    {
+      "report_id": "6915f64c-973d-4ac4-b222-9668d95d1375",
+      "status_code": 200,
+      "valid": true,
+      "has_root_cause": true,
+      "has_recommended_action": true,
+      "has_prediction_ref": true,
+      "has_created_timestamp": true
+    }
+  ]
+}
