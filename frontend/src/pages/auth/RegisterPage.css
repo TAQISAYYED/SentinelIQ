@@ -1,0 +1,68 @@
+.register-page {
+  min-height: calc(100vh - 120px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.register-card {
+  width: min(560px, 100%);
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+  padding: 26px;
+  display: grid;
+  gap: 16px;
+}
+
+.register-card h1 {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+
+.register-card p {
+  margin: 8px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+
+.register-error {
+  margin: 0;
+  border: 1px solid rgba(226, 95, 95, 0.4);
+  background: rgba(226, 95, 95, 0.1);
+  color: #b43f3f;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+}
+
+.register-form {
+  display: grid;
+  gap: 14px;
+}
+
+.register-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.register-card footer {
+  display: inline-flex;
+  gap: 8px;
+  color: var(--color-text-secondary);
+  font-size: 0.88rem;
+}
+
+.register-card footer a {
+  color: var(--color-primary-strong);
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .register-grid {
+    grid-template-columns: 1fr;
+  }
+}

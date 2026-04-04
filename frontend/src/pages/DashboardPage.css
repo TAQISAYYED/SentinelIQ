@@ -1,0 +1,112 @@
+.dashboard-page {
+  gap: 20px;
+}
+
+.dashboard-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.dashboard-filter span {
+  color: var(--color-text-secondary);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+.dashboard-filter select {
+  border: none;
+  outline: none;
+  color: var(--color-text-primary);
+  background: transparent;
+  min-width: 150px;
+}
+
+.dashboard-loading {
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  color: var(--color-text-secondary);
+}
+
+.dashboard-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dashboard-stat-card {
+  min-height: 132px;
+}
+
+.dashboard-stat-card__head {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dashboard-stat-card__head span {
+  color: var(--color-text-secondary);
+  font-size: 0.79rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+
+.dashboard-stat-card h2 {
+  margin: 16px 0 0;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.dashboard-stat-card__icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+}
+
+.dashboard-stat-card--primary .dashboard-stat-card__icon-wrap,
+.dashboard-stat-card--primary h2 {
+  color: #5d56d9;
+  background: rgba(111, 102, 255, 0.14);
+}
+
+.dashboard-stat-card--danger .dashboard-stat-card__icon-wrap,
+.dashboard-stat-card--danger h2 {
+  color: #cf5353;
+  background: rgba(226, 95, 95, 0.14);
+}
+
+.dashboard-stat-card--accent .dashboard-stat-card__icon-wrap,
+.dashboard-stat-card--accent h2 {
+  color: #4a84db;
+  background: rgba(96, 165, 255, 0.16);
+}
+
+.dashboard-stat-card--success .dashboard-stat-card__icon-wrap,
+.dashboard-stat-card--success h2 {
+  color: #2f9e67;
+  background: rgba(46, 174, 115, 0.14);
+}
+
+@media (max-width: 1180px) {
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

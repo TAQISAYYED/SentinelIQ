@@ -1,0 +1,81 @@
+.report-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(165deg, rgba(21, 35, 60, 0.95), rgba(16, 29, 49, 0.95));
+  box-shadow: var(--shadow-elevated);
+  padding: 1rem;
+}
+
+.report-card--empty {
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.report-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+}
+
+.report-card__head h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.report-card__head p {
+  margin: 0.45rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+.report-card__actions {
+  margin-top: 0.95rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.report-card__actions button {
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 23, 42, 0.65);
+  color: var(--text-primary);
+  padding: 0.52rem 0.78rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: border-color var(--trans-fast), transform var(--trans-fast);
+}
+
+.report-card__actions button:hover {
+  border-color: var(--accent-cyan);
+  transform: translateY(-1px);
+}
+
+.report-card__content {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.report-card__content section {
+  border: 1px solid rgba(51, 65, 85, 0.58);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.8rem;
+  background: rgba(15, 23, 42, 0.56);
+}
+
+.report-card__content h3 {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #bae6fd;
+}
+
+.report-card__content p {
+  margin: 0.55rem 0 0;
+  color: #cbd5e1;
+  font-size: 0.86rem;
+  white-space: pre-wrap;
+}

@@ -1,0 +1,12 @@
+.alerts-page__updated {
+  color: var(--color-text-secondary);
+  font-size: 0.84rem;
+}
+
+.alerts-page__loading {
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  color: var(--color-text-secondary);
+}

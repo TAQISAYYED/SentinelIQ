@@ -1,0 +1,103 @@
+.legacy-history-table {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 24px;
+  overflow-x: auto;
+}
+
+.legacy-history-table h2 {
+  color: var(--color-primary-strong);
+  font-size: 1.06rem;
+  font-weight: 800;
+  margin: 0 0 20px;
+}
+
+.legacy-history-table__empty {
+  text-align: center;
+  color: var(--color-text-secondary);
+  padding: 40px 0;
+}
+
+.legacy-history-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.legacy-history-table thead tr {
+  border-bottom: 1px solid rgba(34, 73, 105, 0.16);
+}
+
+.legacy-history-table th {
+  padding: 10px 12px;
+  color: var(--color-text-secondary);
+  text-align: left;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  letter-spacing: 1px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.legacy-history-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(34, 73, 105, 0.08);
+  color: #3d5568;
+}
+
+.legacy-history-table__row-alt {
+  background: rgba(15, 111, 191, 0.05);
+}
+
+.legacy-history-table__time {
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.legacy-history-table__machine {
+  color: var(--color-primary-strong);
+  font-weight: 700;
+}
+
+.legacy-history-table__status {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.legacy-history-table__status--healthy {
+  background: rgba(42, 157, 104, 0.12);
+  color: #2a9d68;
+  border: 1px solid rgba(42, 157, 104, 0.34);
+}
+
+.legacy-history-table__status--warning {
+  background: rgba(197, 138, 28, 0.12);
+  color: #c58a1c;
+  border: 1px solid rgba(197, 138, 28, 0.34);
+}
+
+.legacy-history-table__status--critical {
+  background: rgba(203, 78, 52, 0.12);
+  color: #cb4e34;
+  border: 1px solid rgba(203, 78, 52, 0.34);
+}
+
+.legacy-history-table__probability {
+  font-weight: 800;
+}
+
+.legacy-history-table__probability--healthy {
+  color: #2a9d68;
+}
+
+.legacy-history-table__probability--warning {
+  color: #c58a1c;
+}
+
+.legacy-history-table__probability--critical {
+  color: #cb4e34;
+}

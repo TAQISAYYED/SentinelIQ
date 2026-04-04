@@ -1,0 +1,36 @@
+.ui-input {
+  display: grid;
+  gap: 8px;
+}
+
+.ui-input__label {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
+  font-weight: 700;
+}
+
+.ui-input__control {
+  border: 1px solid var(--color-border);
+  background: #ffffff;
+  border-radius: 12px;
+  color: var(--color-text-primary);
+  padding: 11px 12px;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ui-input__control:focus {
+  border-color: rgba(111, 102, 255, 0.7);
+  box-shadow: 0 0 0 3px rgba(111, 102, 255, 0.16);
+}
+
+.ui-input__control--error {
+  border-color: rgba(226, 95, 95, 0.7);
+}
+
+.ui-input__error {
+  color: #b43f3f;
+  font-size: 0.76rem;
+}

@@ -1,0 +1,42 @@
+.legacy-timeline-chart {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.legacy-timeline-chart__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.legacy-timeline-chart__head h2 {
+  margin: 0;
+  color: var(--color-primary-strong);
+  font-size: 1.06rem;
+}
+
+.legacy-timeline-chart__head select {
+  padding: 8px 14px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text-primary);
+  font-size: 0.82rem;
+  outline: none;
+}
+
+.legacy-timeline-chart__canvas {
+  height: 360px;
+}
+
+.legacy-timeline-chart__state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  color: var(--color-text-secondary);
+  text-align: center;
+}

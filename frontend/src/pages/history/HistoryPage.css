@@ -1,0 +1,36 @@
+.history-page__filters {
+  display: inline-flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: end;
+}
+
+.history-page__filters label {
+  display: grid;
+  gap: 6px;
+}
+
+.history-page__filters span {
+  color: var(--color-text-secondary);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.history-page__filters select,
+.history-page__filters input {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #ffffff;
+  color: var(--color-text-primary);
+}
+
+.history-page__loading {
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  color: var(--color-text-secondary);
+}

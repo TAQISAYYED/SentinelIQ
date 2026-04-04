@@ -1,0 +1,111 @@
+.legacy-alert-feed {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.legacy-alert-feed__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.legacy-alert-feed__head h2 {
+  margin: 0;
+  color: var(--color-primary-strong);
+  font-size: 1.05rem;
+}
+
+.legacy-alert-feed__refresh {
+  padding: 6px 16px;
+  background: rgba(15, 111, 191, 0.1);
+  border: 1px solid rgba(15, 111, 191, 0.25);
+  border-radius: 6px;
+  color: var(--color-primary-strong);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.legacy-alert-feed__empty {
+  text-align: center;
+  color: var(--color-text-secondary);
+  padding: 40px 0;
+}
+
+.legacy-alert-feed__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.legacy-alert-feed__item {
+  background: rgba(15, 111, 191, 0.04);
+  border: 1px solid rgba(34, 73, 105, 0.2);
+  border-left: 3px solid rgba(34, 73, 105, 0.2);
+  border-radius: 8px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.legacy-alert-feed__item--low {
+  border-color: rgba(42, 157, 104, 0.28);
+  border-left-color: #2a9d68;
+}
+
+.legacy-alert-feed__item--medium {
+  border-color: rgba(197, 138, 28, 0.28);
+  border-left-color: #c58a1c;
+}
+
+.legacy-alert-feed__item--high {
+  border-color: rgba(212, 116, 49, 0.28);
+  border-left-color: #d47431;
+}
+
+.legacy-alert-feed__item--critical {
+  border-color: rgba(203, 78, 52, 0.28);
+  border-left-color: #cb4e34;
+}
+
+.legacy-alert-feed__item-title {
+  font-weight: 700;
+  font-size: 0.82rem;
+  margin-bottom: 4px;
+}
+
+.legacy-alert-feed__item-title--low {
+  color: #2a9d68;
+}
+
+.legacy-alert-feed__item-title--medium {
+  color: #c58a1c;
+}
+
+.legacy-alert-feed__item-title--high {
+  color: #d47431;
+}
+
+.legacy-alert-feed__item-title--critical {
+  color: #cb4e34;
+}
+
+.legacy-alert-feed__item-message {
+  color: var(--color-text-secondary);
+  font-size: 0.78rem;
+}
+
+.legacy-alert-feed__item-time {
+  color: var(--color-text-secondary);
+  font-size: 0.72rem;
+  margin-top: 4px;
+}
+
+.legacy-alert-feed__item-icon {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--color-text-secondary);
+}

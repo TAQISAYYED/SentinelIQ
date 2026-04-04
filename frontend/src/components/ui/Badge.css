@@ -1,0 +1,36 @@
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid transparent;
+}
+
+.ui-badge--neutral {
+  background: rgba(111, 117, 146, 0.12);
+  color: #636987;
+  border-color: rgba(111, 117, 146, 0.28);
+}
+
+.ui-badge--success {
+  background: rgba(46, 174, 115, 0.12);
+  color: #228855;
+  border-color: rgba(46, 174, 115, 0.32);
+}
+
+.ui-badge--warning {
+  background: rgba(228, 174, 43, 0.14);
+  color: #b98717;
+  border-color: rgba(228, 174, 43, 0.36);
+}
+
+.ui-badge--danger {
+  background: rgba(226, 95, 95, 0.14);
+  color: #c24a4a;
+  border-color: rgba(226, 95, 95, 0.34);
+}

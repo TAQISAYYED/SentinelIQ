@@ -1,0 +1,143 @@
+.sensor-form {
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.sensor-form__title {
+  color: var(--color-text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.sensor-form__subtitle {
+  color: var(--color-text-secondary);
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+
+.sensor-form__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sensor-form__row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.sensor-form__field {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.sensor-form__field label {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
+
+.sensor-form__field input,
+.sensor-form__field select {
+  padding: 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: #ffffff;
+  color: var(--color-text-primary);
+  font-size: 0.95rem;
+}
+
+.sensor-form__submit {
+  padding: 0.85rem;
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.sensor-form__error {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: rgba(203, 78, 52, 0.1);
+  border: 1px solid rgba(203, 78, 52, 0.4);
+  border-radius: 8px;
+  color: #8e3120;
+}
+
+.sensor-form__result {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.sensor-form__result h3 {
+  color: var(--color-text-primary);
+  margin-bottom: 1rem;
+}
+
+.sensor-form__result-grid {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.sensor-form__result-card {
+  flex: 1;
+  min-width: 120px;
+  background: #f8fbfe;
+  padding: 1rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.sensor-form__label {
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+}
+
+.sensor-form__value {
+  color: var(--color-text-primary);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.sensor-form__value--healthy {
+  color: #2a9d68;
+}
+
+.sensor-form__value--critical {
+  color: #cb4e34;
+}
+
+.sensor-form__value--high {
+  color: #cb4e34;
+}
+
+.sensor-form__value--medium {
+  color: #c58a1c;
+}
+
+.sensor-form__value--low {
+  color: #2a9d68;
+}
+
+.sensor-form__report {
+  background: #f8fbfe;
+  padding: 1rem;
+  border-radius: 8px;
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  margin-top: 0.5rem;
+}
