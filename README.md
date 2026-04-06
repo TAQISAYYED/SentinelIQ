@@ -2,7 +2,7 @@
 
 **Smart monitoring and ML-driven failure prediction for proactive industrial maintenance.**
 
-## :rocket: Demo / Preview
+ Demo / Preview
 
 > Add product screenshots or demo GIFs in this section after deployment.
 
@@ -12,12 +12,12 @@
 
 ## :pushpin: Features
 
-- :robot: **Predictive Maintenance** using machine telemetry (temperature, pressure, vibration)
-- :satellite: **Real-Time Monitoring** of sensor streams and machine health
-- :rotating_light: **Alert System** for `Normal`, `Warning`, and `Critical` states
-- :page_facing_up: **Report Generation** in PDF/CSV formats for audits and analysis
-- :bar_chart: **Dashboard Analytics** with charts and trend visualization
-- :globe_with_meridians: **Landing Page** with product overview and platform value proposition
+-  **Predictive Maintenance** using machine telemetry (temperature, pressure, vibration)
+-  **Real-Time Monitoring** of sensor streams and machine health
+-  **Alert System** for `Normal`, `Warning`, and `Critical` states
+- **Report Generation** in PDF/CSV formats for audits and analysis
+- **Dashboard Analytics** with charts and trend visualization
+- **Landing Page** with product overview and platform value proposition
 
 ## :building_construction: Tech Stack
 
@@ -54,7 +54,6 @@ Sensor Data -> Django REST API -> ML Model Inference -> State Prediction
 5. Frontend dashboard displays live metrics and prediction trends.
 6. Reports are generated for operational and maintenance teams.
 
-## :camera_flash: Screenshots
 
 ### Landing Page
 
