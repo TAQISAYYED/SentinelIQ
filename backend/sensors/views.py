@@ -1,7 +1,10 @@
 from datetime import timedelta
+from pathlib import Path
+import re
 
 from django.contrib.auth.models import User
 from django.conf import settings
+from django.http import FileResponse
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
@@ -9,10 +12,15 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .email_service.mailer import send_failure_alert_email, send_password_reset_email
+from .email_service.mailer import (
+    send_failure_alert_email,
+    send_maintenance_report_email,
+    send_password_reset_email,
+)
 from .genai.report import generate_report
 from .ml.predict import predict as ml_predict
 from .models import Alert, MachineRegistry, MaintenanceReport, PasswordResetToken, Prediction, SensorReading
+from .pdf_report import generate_report_pdf
 from .serializers import (
     AlertSerializer,
     MaintenanceReportSerializer,
@@ -48,6 +56,56 @@ def _severity_from_probability(probability: float) -> str:
     if float(probability) > 0.6:
         return "high"
     return "medium"
+
+
+def _resolve_report_pdf_path(report: MaintenanceReport) -> Path | None:
+    if not report.pdf_file_path:
+        return None
+
+    media_root = Path(getattr(settings, "MEDIA_ROOT", Path(settings.BASE_DIR) / "media"))
+    absolute_pdf = (media_root / report.pdf_file_path).resolve()
+    media_root_resolved = media_root.resolve()
+
+    if not str(absolute_pdf).startswith(str(media_root_resolved)):
+        return None
+
+    if not absolute_pdf.exists() or not absolute_pdf.is_file():
+        return None
+
+    return absolute_pdf
+
+
+def _ensure_report_pdf(report: MaintenanceReport) -> Path | None:
+    existing = _resolve_report_pdf_path(report)
+    if existing:
+        return existing
+
+    prediction = report.prediction
+    reading = prediction.reading
+    try:
+        report.pdf_file_path = generate_report_pdf(report, prediction, reading)
+        report.save(update_fields=["pdf_file_path"])
+    except Exception:
+        return None
+
+    return _resolve_report_pdf_path(report)
+
+
+def _build_report_download_filename(report: MaintenanceReport) -> str:
+    reading = report.prediction.reading
+    raw_machine = str(reading.machine_id or "machine")
+    machine = re.sub(r"[^A-Za-z0-9_-]+", "-", raw_machine).strip("-") or "machine"
+
+    timestamp = reading.timestamp
+    if timestamp:
+        if timezone.is_naive(timestamp):
+            stamp = timestamp.strftime("%Y%m%dT%H%M%S")
+        else:
+            stamp = timestamp.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    else:
+        stamp = timezone.now().astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+
+    return f"sentineliq-report-{machine}-{stamp}.pdf"
 
 
 @api_view(["POST"])
@@ -217,6 +275,12 @@ def predict_view(request):
             scheduled_maintenance=scheduled_dt,
             full_report=report_result.get("full_report", ""),
         )
+        try:
+            report_obj.pdf_file_path = generate_report_pdf(report_obj, prediction, reading)
+            report_obj.save(update_fields=["pdf_file_path"])
+        except Exception:
+            # Keep prediction flow resilient even if PDF generation fails.
+            report_obj.pdf_file_path = ""
 
         alert_obj = Alert.objects.create(
             prediction=prediction,
@@ -241,7 +305,7 @@ def predict_view(request):
             report_obj.email_sent = email_ok
             report_obj.save(update_fields=["email_sent"])
 
-        report_data = MaintenanceReportSerializer(report_obj).data
+        report_data = MaintenanceReportSerializer(report_obj, context={"request": request}).data
         alert_data = AlertSerializer(alert_obj).data
 
     return Response(
@@ -326,9 +390,31 @@ def report_detail(request, pk):
         report = MaintenanceReport.objects.select_related("prediction__reading").get(
             pk=pk, prediction__reading__user=request.user
         )
-        return Response(MaintenanceReportSerializer(report).data)
+        return Response(MaintenanceReportSerializer(report, context={"request": request}).data)
     except MaintenanceReport.DoesNotExist:
         return Response({"error": "Not found"}, status=404)
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def report_download(request, pk):
+    try:
+        report = MaintenanceReport.objects.select_related("prediction__reading").get(
+            pk=pk, prediction__reading__user=request.user
+        )
+    except MaintenanceReport.DoesNotExist:
+        return Response({"error": "Not found"}, status=404)
+
+    absolute_pdf = _ensure_report_pdf(report)
+    if not absolute_pdf:
+        return Response({"error": "PDF not available for this report."}, status=404)
+
+    return FileResponse(
+        absolute_pdf.open("rb"),
+        as_attachment=True,
+        filename=_build_report_download_filename(report),
+        content_type="application/pdf",
+    )
 
 
 @api_view(["POST"])
@@ -346,33 +432,17 @@ def report_email(request, pk):
 
     prediction = report.prediction
     reading = prediction.reading
-    severity = _severity_from_probability(prediction.ensemble_probability)
+    report_payload = MaintenanceReportSerializer(report, context={"request": request}).data
+    report_pdf_path = _ensure_report_pdf(report)
 
-    sensor_data = {
-        "temperature": reading.temperature,
-        "pressure": reading.pressure,
-        "vibration": reading.vibration,
-        "flow_rate": reading.flow_rate,
-        "humidity": reading.humidity,
-    }
-    prediction_payload = {
-        "ensemble_probability": prediction.ensemble_probability,
-        "status": prediction.status,
-        "feature_importance": prediction.feature_importance or {},
-    }
-    report_payload = MaintenanceReportSerializer(report).data
-
-    scheduled_text = report.scheduled_maintenance.isoformat() if report.scheduled_maintenance else "Not scheduled"
-    email_ok, detail = send_failure_alert_email(
+    email_ok, detail = send_maintenance_report_email(
         user_email=request.user.email,
         machine_id=reading.machine_id,
-        sensor_data=sensor_data,
-        prediction=prediction_payload,
-        report=report_payload,
-        scheduled_maintenance=scheduled_text,
         timestamp=reading.timestamp.isoformat(),
+        prediction_probability=prediction.ensemble_probability,
         status=prediction.status,
-        severity=severity,
+        report=report_payload,
+        pdf_file_path=str(report_pdf_path) if report_pdf_path else None,
     )
 
     if email_ok:

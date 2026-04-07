@@ -19,5 +19,6 @@ urlpatterns = [
     path('timeline/', views.timeline, name='timeline'),
     path('kpi/', views.kpi_stats, name='kpi'),
     path('report/<str:pk>/', views.report_detail, name='report-detail'),
+    path('report/<str:pk>/download/', views.report_download, name='report-download'),
     path('report/<str:pk>/email/', views.report_email, name='report-email'),
 ]

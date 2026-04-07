@@ -16,4 +16,5 @@ export const sentinelService = {
   getHistory: reportsApi.getHistory,
   getReport: reportsApi.getReport,
   sendReportEmail: reportsApi.emailReport,
+  downloadReportPdf: reportsApi.downloadReport,
 };

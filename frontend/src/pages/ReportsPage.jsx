@@ -56,6 +56,7 @@ function normalizeReport(report, fallbackItem) {
     maintenanceSchedule: source.maintenance_schedule ?? source.maintenanceSchedule ?? "No schedule assigned.",
     temperatureAnalysis: source.temperature_analysis ?? source.temperatureAnalysis ?? "",
     failureExplanation: source.failure_explanation ?? source.failureExplanation ?? "",
+    pdfDownloadUrl: source.pdf_download_url ?? source.pdfDownloadUrl ?? "",
     maintenanceTimePrediction:
       source.maintenance_time_prediction ??
       source.maintenanceTimePrediction ??
@@ -102,29 +103,6 @@ function formatDateTime(value) {
     hour: "2-digit",
     minute: "2-digit",
   });
-}
-
-function buildDownloadText(selected, report) {
-  return [
-    "SentinelIQ Industrial Maintenance Report",
-    "======================================",
-    `Machine ID: ${selected.machineId}`,
-    `Timestamp: ${formatDateTime(selected.timestamp)}`,
-    `Status: ${selected.status}`,
-    `Failure Probability: ${selected.probabilityText}`,
-    "",
-    narrativeCondition(selected, report),
-    "",
-    `Root Cause Analysis: ${report.rootCause}`,
-    "",
-    `Maintenance Time Prediction: ${report.maintenanceTimePrediction}`,
-    "",
-    `Maintenance Scheduling: ${report.maintenanceSchedule}`,
-    "",
-    `Recommended Action: ${report.recommendedAction}`,
-    "",
-    `Final Summary: ${report.finalStatusSummary || "Status reviewed."}`,
-  ].join("\n");
 }
 
 export default function ReportsPage() {
@@ -244,23 +222,26 @@ export default function ReportsPage() {
     }
   }
 
-  function handleDownload() {
-    if (!selected || !report) {
+  async function handleDownloadPdf() {
+    if (!selected?.reportId) {
+      setError("No PDF report is available for this record.");
       return;
     }
 
-    const blob = new Blob([buildDownloadText(selected, report)], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `sentineliq-report-${selected.machineId}-${Date.now()}.txt`;
-    link.click();
-    URL.revokeObjectURL(url);
-    setMessage("Report download started.");
-  }
-
-  function handlePrint() {
-    window.print();
+    setError("");
+    setMessage("");
+    try {
+      const { blob, fileName } = await sentinelService.downloadReportPdf(selected.reportId);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = fileName || `sentineliq-report-${selected.machineId}-${Date.now()}.pdf`;
+      link.click();
+      URL.revokeObjectURL(url);
+      setMessage("PDF download started.");
+    } catch (requestError) {
+      setError(flattenError(requestError));
+    }
   }
 
   const selectedNarrative = useMemo(() => {
@@ -334,11 +315,8 @@ export default function ReportsPage() {
           actions={
             selected ? (
               <div className="no-print reports-detail__actions">
-                <Button variant="ghost" size="sm" onClick={handleDownload} disabled={!report}>
-                  Download Report
-                </Button>
-                <Button variant="ghost" size="sm" onClick={handlePrint} disabled={!report}>
-                  Print
+                <Button variant="ghost" size="sm" onClick={handleDownloadPdf} disabled={!selected?.reportId}>
+                  Download PDF
                 </Button>
                 <Button size="sm" onClick={handleEmail} disabled={!selected?.reportId || sendingEmail}>
                   {sendingEmail ? "Sending..." : "Email Report"}

@@ -80,4 +80,11 @@ export const reportsApi = {
     const { data } = await api.post(`report/${id}/email/`);
     return data;
   },
+  downloadReport: async (id) => {
+    const response = await api.get(`report/${id}/download/`, { responseType: "blob" });
+    const disposition = response.headers?.["content-disposition"] || "";
+    const match = disposition.match(/filename="?([^"]+)"?/i);
+    const fileName = match?.[1] || `sentineliq-report-${id}.pdf`;
+    return { blob: response.data, fileName };
+  },
 };

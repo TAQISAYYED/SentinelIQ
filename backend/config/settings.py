@@ -61,6 +61,8 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 STATIC_URL = 'static/'
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 REST_FRAMEWORK = {
@@ -79,14 +81,50 @@ CORS_ALLOWED_ORIGINS = [
     'http://127.0.0.1:5173',
 ]
 CORS_ALLOW_CREDENTIALS = True
+CORS_EXPOSE_HEADERS = ['Content-Disposition']
 
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
-EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
-DEFAULT_FROM_EMAIL = os.getenv('EMAIL_HOST_USER', '')
+
+def _env_bool(name: str, default: bool) -> bool:
+    return os.getenv(name, str(default)).strip().lower() in {'1', 'true', 'yes', 'on'}
+
+
+def _env_int(name: str, default: int) -> int:
+    try:
+        return int(os.getenv(name, str(default)).strip())
+    except (TypeError, ValueError):
+        return default
+
+
+EMAIL_BACKEND = os.getenv('EMAIL_BACKEND', 'django.core.mail.backends.smtp.EmailBackend')
+EMAIL_PROVIDER = os.getenv('EMAIL_PROVIDER', 'brevo').strip().lower()
+if EMAIL_PROVIDER == 'brevo':
+    EMAIL_HOST = os.getenv('EMAIL_HOST', 'smtp-relay.brevo.com')
+    EMAIL_PORT = _env_int('EMAIL_PORT', 587)
+    EMAIL_USE_TLS = _env_bool('EMAIL_USE_TLS', True)
+    EMAIL_USE_SSL = _env_bool('EMAIL_USE_SSL', False)
+    EMAIL_TIMEOUT = _env_int('EMAIL_TIMEOUT', 20)
+    EMAIL_HOST_USER = os.getenv('BREVO_SMTP_LOGIN', os.getenv('EMAIL_HOST_USER', '')).strip()
+    EMAIL_HOST_PASSWORD = os.getenv('BREVO_SMTP_KEY', os.getenv('EMAIL_HOST_PASSWORD', '')).strip()
+    DEFAULT_FROM_EMAIL = os.getenv(
+        'DEFAULT_FROM_EMAIL',
+        os.getenv('BREVO_FROM_EMAIL', EMAIL_HOST_USER or 'no-reply@sentineliq.local'),
+    ).strip()
+else:
+    EMAIL_HOST = os.getenv('EMAIL_HOST', 'smtp.gmail.com')
+    EMAIL_PORT = _env_int('EMAIL_PORT', 587)
+    EMAIL_USE_TLS = _env_bool('EMAIL_USE_TLS', True)
+    EMAIL_USE_SSL = _env_bool('EMAIL_USE_SSL', False)
+    EMAIL_TIMEOUT = _env_int('EMAIL_TIMEOUT', 20)
+    EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '').strip()
+    _raw_email_password = os.getenv('EMAIL_HOST_PASSWORD', '')
+    _compact_email_password = _raw_email_password.replace(' ', '')
+    if 'gmail.com' in EMAIL_HOST.lower() and len(_compact_email_password) == 16:
+        # Gmail app-passwords are often pasted with spaces ("xxxx xxxx xxxx xxxx").
+        EMAIL_HOST_PASSWORD = _compact_email_password
+    else:
+        EMAIL_HOST_PASSWORD = _raw_email_password
+    DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', EMAIL_HOST_USER or 'no-reply@sentineliq.local').strip()
+
 ADMIN_EMAIL = os.getenv('ADMIN_EMAIL', '')
 FRONTEND_URL = os.getenv('FRONTEND_URL', 'http://localhost:5173')
 GROQ_API_KEY = os.getenv('GROQ_API_KEY', '')

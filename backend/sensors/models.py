@@ -36,6 +36,7 @@ class MaintenanceReport(models.Model):
     recommended_action = models.TextField()
     scheduled_maintenance = models.DateTimeField(null=True, blank=True)
     full_report = models.TextField()
+    pdf_file_path = models.CharField(max_length=500, blank=True, default='')
     email_sent = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 

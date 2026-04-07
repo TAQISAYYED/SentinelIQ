@@ -33,6 +33,7 @@ class MaintenanceReportSerializer(serializers.ModelSerializer):
     maintenance_time_prediction = serializers.SerializerMethodField()
     final_status_summary = serializers.SerializerMethodField()
     maintenance_schedule = serializers.SerializerMethodField()
+    pdf_download_url = serializers.SerializerMethodField()
 
     def get_temperature_analysis(self, obj):
         reading = getattr(getattr(obj, "prediction", None), "reading", None)
@@ -108,6 +109,13 @@ class MaintenanceReportSerializer(serializers.ModelSerializer):
         if obj.scheduled_maintenance:
             return obj.scheduled_maintenance.isoformat()
         return "Not scheduled"
+
+    def get_pdf_download_url(self, obj):
+        if not obj.pdf_file_path:
+            return None
+        request = self.context.get("request")
+        relative = f"/api/report/{obj.id}/download/"
+        return request.build_absolute_uri(relative) if request else relative
 
     class Meta:
         model = MaintenanceReport
